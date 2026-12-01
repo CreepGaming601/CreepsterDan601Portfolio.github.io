@@ -1373,6 +1373,20 @@ html, body, body * { font-family:Arial, Helvetica, sans-serif !important; }
     box-shadow:inset 1px 1px #eee, inset -1px -1px #777;
 }
 #study .schedule-note { color:#ddd; }
+#study .plan-toggle { display:flex; gap:6px; margin:0 0 12px; }
+#study .plan-toggle button { padding:8px 14px; border:2px outset #eee; background:#d4d4d4; color:#111; font-weight:700; cursor:pointer; }
+#study .plan-toggle button.active, #study .plan-toggle button:hover { background:#aaa; border-style:inset; box-shadow:0 0 0 2px rgba(237,16,16,.3); }
+#study .plan-view { display:none; animation:planViewFade .22s ease; }
+#study .plan-view.active { display:block; }
+.roadmap-list { display:grid; gap:10px; }
+.roadmap-item { display:grid; grid-template-columns:115px 1fr; gap:0; padding:0; border:2px solid #777; background:#c6c6c6; color:#111; cursor:pointer; text-align:left; box-shadow:inset 1px 1px #eee, inset -1px -1px #999; transition:transform .16s ease, border-color .16s ease; }
+.roadmap-item:hover, .roadmap-item:focus-visible { transform:translateX(3px); border-color:#ed1010; outline:none; }
+.roadmap-year { display:flex; align-items:center; justify-content:center; padding:14px 8px; background:#d4d4d4; border-right:2px solid #777; font:700 12px monospace; }
+.roadmap-content { padding:12px 14px; }
+.roadmap-content strong { display:block; margin-bottom:4px; font-size:15px; }
+.roadmap-content small { font-size:12px; line-height:1.4; }
+@keyframes planViewFade { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:760px) { #study .plan-toggle button { flex:1; } .roadmap-item { grid-template-columns:85px 1fr; } }
 @media (max-width:760px) {
     #study { padding:0 8px 32px !important; }
     #study .section-heading { margin:0 -8px 12px; }
@@ -2380,6 +2394,12 @@ html, body, body * { font-family:Arial, Helvetica, sans-serif !important; }
                 </p>
             </div>
 
+            <div class="plan-toggle" role="tablist" aria-label="Plans view">
+                <button type="button" class="active" data-plan-view="schedule" aria-selected="true">Schedule</button>
+                <button type="button" data-plan-view="roadmap" aria-selected="false">Roadmap</button>
+            </div>
+
+            <div class="plan-view active" data-plan-panel="schedule">
             <div class="schedule-wrapper">
                 <div class="schedule-board">
 
@@ -2464,6 +2484,16 @@ html, body, body * { font-family:Arial, Helvetica, sans-serif !important; }
             <div class="schedule-note">
                 <span>Note:</span>
                 Schedule depends on my classes plus what I plan for the week, won't change usually but this doesn't update daily!
+            </div>
+            </div>
+
+            <div class="plan-view" data-plan-panel="roadmap">
+                <div class="roadmap-list">
+                    <button class="roadmap-item" type="button" data-title="This year" data-detail="Build consistent habits, improve my portfolio, and finish more animation and design projects."><span class="roadmap-year">NOW</span><span class="roadmap-content"><strong>Build consistency</strong><small>Improve my skills and complete more personal projects.</small></span></button>
+                    <button class="roadmap-item" type="button" data-title="1–2 years" data-detail="Develop stronger technical skills, gain more experience, and begin taking on larger creative projects or commissions."><span class="roadmap-year">1–2 YEARS</span><span class="roadmap-content"><strong>Grow my experience</strong><small>Strengthen my portfolio and become more confident working professionally.</small></span></button>
+                    <button class="roadmap-item" type="button" data-title="5 years" data-detail="Work toward a stable creative path in animation, 3D art, graphic design, or another related field."><span class="roadmap-year">5 YEARS</span><span class="roadmap-content"><strong>Build a creative career</strong><small>Turn my creative skills into meaningful professional opportunities.</small></span></button>
+                    <button class="roadmap-item" type="button" data-title="10 years" data-detail="Continue learning, create work I am proud of, and build a career that lets me make people enjoy and connect with what I create."><span class="roadmap-year">10 YEARS</span><span class="roadmap-content"><strong>Keep creating with purpose</strong><small>Maintain long-term growth while making work that represents me.</small></span></button>
+                </div>
             </div>
 
         </section>
@@ -3263,6 +3293,38 @@ const socialLinks = [
 
     const modalClose =
         document.getElementById("modalClose");
+
+    document.querySelectorAll("#study .plan-toggle button").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const view = button.dataset.planView;
+            document.querySelectorAll("#study .plan-toggle button").forEach(function (item) {
+                const active = item === button;
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-selected", String(active));
+            });
+            document.querySelectorAll("#study .plan-view").forEach(function (panel) {
+                panel.classList.toggle("active", panel.dataset.planPanel === view);
+            });
+        });
+    });
+
+    document.querySelectorAll("#study .roadmap-item").forEach(function (item) {
+        const showRoadmapDetails = function () {
+            modalTitle.textContent = item.dataset.title || "Roadmap milestone";
+            modalDescription.textContent = item.dataset.detail || "No details added yet.";
+            modalMedia.innerHTML = "";
+            modal.classList.add("schedule-view", "open");
+            document.body.classList.add("modal-open");
+            modalClose.focus();
+        };
+        item.addEventListener("click", showRoadmapDetails);
+        item.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showRoadmapDetails();
+            }
+        });
+    });
 
     document.querySelectorAll(".schedule-event").forEach(function (event) {
         event.setAttribute("tabindex", "0");
