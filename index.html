@@ -1373,6 +1373,13 @@ html, body, body * { font-family:Arial, Helvetica, sans-serif !important; }
     box-shadow:inset 1px 1px #eee, inset -1px -1px #777;
 }
 #study .schedule-note { color:#ddd; }
+#goals .goal-grid, #growth-plan .growth-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.goal-card, .growth-card { background:#c6c6c6; border:2px solid #777; color:#111; padding:14px; box-shadow:inset 1px 1px #eee, inset -1px -1px #999; }
+.goal-card h3, .growth-card h3 { margin:0 0 8px; font-size:16px; }
+.goal-card p, .growth-card p { margin:0; line-height:1.5; font-size:13px; }
+.growth-card ol { margin:0; padding-left:20px; line-height:1.6; font-size:13px; }
+.goal-label { display:block; margin-bottom:6px; color:#444; font:700 10px monospace; letter-spacing:.08em; text-transform:uppercase; }
+@media (max-width:760px) { #goals .goal-grid, #growth-plan .growth-grid { grid-template-columns:1fr; } }
 @media (max-width:760px) {
     #study { padding:0 8px 32px !important; }
     #study .section-heading { margin:0 -8px 12px; }
@@ -2430,6 +2437,73 @@ html, body, body * { font-family:Arial, Helvetica, sans-serif !important; }
             <div class="schedule-note">
                 <span>Note:</span>
                 Schedule depends on my classes plus what I plan for the week, won't change usually but this doesn't update daily!
+            </div>
+
+        </section>
+        <section id="goals">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Personal and Professional Goals</div>
+                    <h2>Plans for the Future</h2>
+                </div>
+                <p>Year plans and milestones I want to work toward.</p>
+            </div>
+
+            <div class="goal-grid">
+                <article class="goal-card">
+                    <span class="goal-label">Short term · 1 year</span>
+                    <h3>Build a stronger portfolio</h3>
+                    <p>Add more animation, 3D render, and design projects while improving the quality and consistency of my work.</p>
+                </article>
+                <article class="goal-card">
+                    <span class="goal-label">Mid term · 5 years</span>
+                    <h3>Grow professionally</h3>
+                    <p>Develop industry-ready skills, gain experience through projects or commissions, and create more opportunities for myself.</p>
+                </article>
+                <article class="goal-card">
+                    <span class="goal-label">Long term · 10 years</span>
+                    <h3>Build a creative career</h3>
+                    <p>Work toward a stable career in animation, design, or a related creative field while continuing to learn and make meaningful work.</p>
+                </article>
+            </div>
+
+        </section>
+        <section id="growth-plan">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Personal Growth Plan</div>
+                    <h2>Steps I Can Take</h2>
+                </div>
+                <p>Practical actions that help turn my goals into progress.</p>
+            </div>
+
+            <div class="growth-grid">
+                <article class="growth-card">
+                    <h3>1. Learn consistently</h3>
+                    <ol>
+                        <li>Practice animation, drawing, and 3D work regularly.</li>
+                        <li>Study tutorials, references, and feedback.</li>
+                        <li>Review what improved and what still needs work.</li>
+                    </ol>
+                </article>
+                <article class="growth-card">
+                    <h3>2. Create and reflect</h3>
+                    <ol>
+                        <li>Finish small projects instead of waiting for perfect ideas.</li>
+                        <li>Document progress in my portfolio.</li>
+                        <li>Use mistakes as information for the next project.</li>
+                    </ol>
+                </article>
+                <article class="growth-card">
+                    <h3>3. Stay organized</h3>
+                    <ol>
+                        <li>Break large goals into weekly tasks.</li>
+                        <li>Track deadlines, habits, and completed work.</li>
+                        <li>Adjust the plan when priorities or circumstances change.</li>
+                    </ol>
+                </article>
             </div>
 
         </section>
