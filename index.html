@@ -2582,6 +2582,39 @@ const socialLinks = [
 (function () {
     "use strict";
 
+    /* EDIT SKILLS HERE: change only the name and score (0-10). */
+    const skillRatings = [
+        { name: "Creativity", score: 7 },
+        { name: "Empathy", score: 8 },
+        { name: "Discipline", score: 5 },
+        { name: "Confidence", score: 3 },
+        { name: "3D Animation", score: 6 },
+        { name: "Visual Design", score: 5 },
+        { name: "Storytelling", score: 6 },
+        { name: "Teamwork", score: 7 }
+    ];
+
+    const skillRows = document.querySelectorAll("#about .skill-row");
+    skillRows.forEach(function (row, index) {
+        const skill = skillRatings[index];
+        if (!skill) return;
+        const safeScore = Math.max(0, Math.min(10, Number(skill.score) || 0));
+        const name = row.querySelector(".skill-row-head span:first-child");
+        const score = row.querySelector(".skill-score");
+        const barsContainer = row.querySelector(".skill-bars");
+        while (barsContainer && barsContainer.children.length < 10) {
+            const extraBar = document.createElement("i");
+            extraBar.className = "skill-bar";
+            barsContainer.appendChild(extraBar);
+        }
+        const bars = row.querySelectorAll(".skill-bar");
+        if (name) name.textContent = skill.name;
+        if (score) score.textContent = safeScore + " / 10";
+        bars.forEach(function (bar, barIndex) {
+            bar.classList.toggle("filled", barIndex < safeScore);
+        });
+    });
+
     const blogFilters = document.getElementById("blogFilters");
     const blogPostList = document.getElementById("blogPostList");
     const socialGrid = document.getElementById("socialGrid");
